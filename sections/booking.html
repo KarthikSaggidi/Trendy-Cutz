@@ -1,0 +1,1017 @@
+<!-- =====================================================
+     TRENDY CUTZ
+     PREMIUM APPOINTMENT MODAL
+===================================================== -->
+
+<div
+    class="booking-modal"
+    id="bookingModal"
+    aria-hidden="true"
+>
+
+    <div
+        class="booking-modal-backdrop"
+        data-close-booking
+    ></div>
+
+    <div
+        class="booking-modal-container"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="bookingModalTitle"
+    >
+
+        <!-- CLOSE BUTTON -->
+
+        <button
+            class="booking-modal-close"
+            id="bookingModalClose"
+            type="button"
+            aria-label="Close appointment form"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+
+        <!-- =================================================
+             LEFT SIDE
+        ================================================== -->
+
+        <div class="booking-modal-sidebar">
+
+            <div class="booking-sidebar-decoration">
+                <i class="fa-solid fa-scissors"></i>
+            </div>
+
+
+            <div class="booking-sidebar-brand">
+
+                <div class="booking-brand-icon">
+                    <i class="fa-solid fa-scissors"></i>
+                </div>
+
+                <div>
+
+                    <strong>
+                        Trendy<span>Cutz</span>
+                    </strong>
+
+                    <small>
+                        The Unisex Salon
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="booking-sidebar-content">
+
+                <div class="booking-eyebrow">
+
+                    <span></span>
+
+                    Book Your Experience
+
+                </div>
+
+
+                <h2 id="bookingModalTitle">
+
+                    Your Style.
+
+                    <span>
+                        Your Time.
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    Select your preferred salon services,
+                    choose a convenient date and time,
+                    and reserve your Trendy Cutz experience.
+
+                </p>
+
+
+                <div class="booking-sidebar-features">
+
+                    <div class="booking-sidebar-feature">
+
+                        <div>
+                            <i class="fa-regular fa-calendar-check"></i>
+                        </div>
+
+                        <span>
+
+                            <strong>
+                                Easy Scheduling
+                            </strong>
+
+                            <small>
+                                Choose your preferred date and time
+                            </small>
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="booking-sidebar-feature">
+
+                        <div>
+                            <i class="fa-solid fa-scissors"></i>
+                        </div>
+
+                        <span>
+
+                            <strong>
+                                Multiple Services
+                            </strong>
+
+                            <small>
+                                Book multiple treatments together
+                            </small>
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="booking-sidebar-feature">
+
+                        <div>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+
+                        <span>
+
+                            <strong>
+                                Premium Experience
+                            </strong>
+
+                            <small>
+                                Professional care from expert stylists
+                            </small>
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="booking-sidebar-footer">
+
+                <i class="fa-solid fa-phone"></i>
+
+                <div>
+
+                    <small>
+                        Need Assistance?
+                    </small>
+
+                    <a href="tel:+919876543210">
+                        +91 98765 43210
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             FORM AREA
+        ================================================== -->
+
+        <div class="booking-modal-main">
+
+            <div class="booking-form-header">
+
+                <span class="booking-step-label">
+                    Appointment Request
+                </span>
+
+                <h3>
+                    Book Your Appointment
+                </h3>
+
+                <p>
+
+                    Complete the information below and our team
+                    will confirm your appointment.
+
+                </p>
+
+            </div>
+
+
+            <!-- =================================================
+                 APPOINTMENT FORM
+            ================================================== -->
+
+            <form
+                class="booking-form"
+                id="bookingForm"
+            >
+
+
+                <!-- =================================================
+                     PERSONAL INFORMATION
+                ================================================== -->
+
+                <div class="booking-form-section">
+
+                    <div class="booking-section-heading">
+
+                        <span class="booking-section-number">
+                            01
+                        </span>
+
+                        <div>
+
+                            <h4>
+                                Personal Information
+                            </h4>
+
+                            <p>
+                                Tell us how we can reach you
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="booking-form-grid">
+
+
+                        <!-- FULL NAME -->
+
+                        <div class="booking-field">
+
+                            <label for="bookingName">
+
+                                Full Name
+
+                                <span>*</span>
+
+                            </label>
+
+
+                            <div class="booking-input-wrapper">
+
+                                <i class="fa-regular fa-user"></i>
+
+                                <input
+                                    type="text"
+                                    id="bookingName"
+                                    name="name"
+                                    placeholder="Enter your full name"
+                                    minlength="2"
+                                    maxlength="50"
+                                    autocomplete="name"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =================================================
+                             PHONE NUMBER WITH FIXED +91 PREFIX
+                        ================================================== -->
+
+                        <div class="booking-field">
+
+                            <label for="bookingPhone">
+
+                                Phone Number
+
+                                <span>*</span>
+
+                            </label>
+
+
+                            <div
+                                class="booking-input-wrapper booking-phone-wrapper"
+                            >
+
+                                <i class="fa-solid fa-phone"></i>
+
+
+                                <span
+                                    class="booking-phone-prefix"
+                                    aria-hidden="true"
+                                >
+                                    +91
+                                </span>
+
+
+                                <input
+                                    type="tel"
+                                    id="bookingPhone"
+                                    name="phone"
+                                    placeholder="Enter 10-digit mobile number"
+                                    inputmode="numeric"
+                                    autocomplete="tel-national"
+                                    minlength="10"
+                                    maxlength="10"
+                                    pattern="[6-9][0-9]{9}"
+                                    title="Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- EMAIL ADDRESS -->
+
+                        <div
+                            class="booking-field booking-field-full"
+                        >
+
+                            <label for="bookingEmail">
+                                Email Address
+                            </label>
+
+
+                            <div class="booking-input-wrapper">
+
+                                <i class="fa-regular fa-envelope"></i>
+
+                                <input
+                                    type="email"
+                                    id="bookingEmail"
+                                    name="email"
+                                    placeholder="Enter your email address"
+                                    maxlength="100"
+                                    autocomplete="email"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     SERVICES
+                ================================================== -->
+
+                <div class="booking-form-section">
+
+                    <div class="booking-section-heading">
+
+                        <span class="booking-section-number">
+                            02
+                        </span>
+
+                        <div>
+
+                            <h4>
+                                Select Services
+                            </h4>
+
+                            <p>
+                                You can select multiple services
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="booking-service-filters"
+                        id="bookingServiceFilters"
+                    >
+
+                        <button
+                            type="button"
+                            class="booking-service-filter active"
+                            data-booking-filter="all"
+                        >
+                            All
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="booking-service-filter"
+                            data-booking-filter="hair"
+                        >
+                            Hair
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="booking-service-filter"
+                            data-booking-filter="grooming"
+                        >
+                            Grooming
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="booking-service-filter"
+                            data-booking-filter="beauty"
+                        >
+                            Beauty
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="booking-service-filter"
+                            data-booking-filter="colour"
+                        >
+                            Colour
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="booking-service-filter"
+                            data-booking-filter="treatment"
+                        >
+                            Treatments
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="booking-services-grid"
+                        id="bookingServicesGrid"
+                    ></div>
+
+                </div>
+
+
+                <!-- =================================================
+                     DATE AND TIME
+                ================================================== -->
+
+                <div class="booking-form-section">
+
+                    <div class="booking-section-heading">
+
+                        <span class="booking-section-number">
+                            03
+                        </span>
+
+                        <div>
+
+                            <h4>
+                                Select Date & Time
+                            </h4>
+
+                            <p>
+                                Choose your preferred appointment slot
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="booking-date-time-grid">
+
+
+                        <!-- APPOINTMENT DATE -->
+
+                        <div class="booking-field">
+
+                            <label for="bookingDate">
+
+                                Appointment Date
+
+                                <span>*</span>
+
+                            </label>
+
+
+                            <div class="booking-input-wrapper">
+
+                                <i class="fa-regular fa-calendar"></i>
+
+                                <input
+                                    type="date"
+                                    id="bookingDate"
+                                    name="date"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- APPOINTMENT TIME -->
+
+                        <div class="booking-field">
+
+                            <label>
+
+                                Preferred Time
+
+                                <span>*</span>
+
+                            </label>
+
+
+                            <div
+                                class="booking-time-slots"
+                                id="bookingTimeSlots"
+                            >
+
+                                <button
+                                    type="button"
+                                    class="booking-time-slot"
+                                    data-time="10:00 AM"
+                                >
+                                    10:00 AM
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="booking-time-slot"
+                                    data-time="11:30 AM"
+                                >
+                                    11:30 AM
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="booking-time-slot"
+                                    data-time="01:00 PM"
+                                >
+                                    01:00 PM
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="booking-time-slot"
+                                    data-time="02:30 PM"
+                                >
+                                    02:30 PM
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="booking-time-slot"
+                                    data-time="04:00 PM"
+                                >
+                                    04:00 PM
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="booking-time-slot"
+                                    data-time="05:30 PM"
+                                >
+                                    05:30 PM
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="booking-time-slot"
+                                    data-time="07:00 PM"
+                                >
+                                    07:00 PM
+                                </button>
+
+
+                                <button
+                                    type="button"
+                                    class="booking-time-slot"
+                                    data-time="08:30 PM"
+                                >
+                                    08:30 PM
+                                </button>
+
+                            </div>
+
+
+                            <input
+                                type="hidden"
+                                id="bookingTime"
+                                name="time"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     ADDITIONAL INFORMATION
+                ================================================== -->
+
+                <div class="booking-form-section">
+
+                    <div class="booking-section-heading">
+
+                        <span class="booking-section-number">
+                            04
+                        </span>
+
+                        <div>
+
+                            <h4>
+                                Additional Information
+                            </h4>
+
+                            <p>
+                                Tell us about any special requirements
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="booking-field">
+
+                        <label for="bookingNotes">
+                            Special Requests
+                        </label>
+
+
+                        <div class="booking-textarea-wrapper">
+
+                            <textarea
+                                id="bookingNotes"
+                                name="notes"
+                                rows="5"
+                                maxlength="500"
+                                placeholder="Tell us about your preferred stylist, hair concerns, allergies or any other requirements..."
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     APPOINTMENT SUMMARY
+                ================================================== -->
+
+                <div class="booking-summary">
+
+                    <div class="booking-summary-header">
+
+                        <div>
+
+                            <span>
+                                Appointment Summary
+                            </span>
+
+                            <small>
+                                Review your selected services
+                            </small>
+
+                        </div>
+
+                        <i class="fa-solid fa-receipt"></i>
+
+                    </div>
+
+
+                    <div
+                        class="booking-summary-services"
+                        id="bookingSummaryServices"
+                    >
+
+                        <div class="booking-empty-summary">
+
+                            <i class="fa-solid fa-scissors"></i>
+
+                            <p>
+                                No services selected yet.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="booking-summary-footer">
+
+                        <div>
+
+                            <span>
+                                Estimated Duration
+                            </span>
+
+                            <strong id="bookingTotalDuration">
+                                0 Minutes
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                Estimated Total
+                            </span>
+
+                            <strong id="bookingTotalPrice">
+                                ₹0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     SUBMIT
+                ================================================== -->
+
+                <div class="booking-submit-area">
+
+                    <p>
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        Your appointment will be confirmed by our
+                        salon team.
+
+                    </p>
+
+
+                    <button
+                        type="submit"
+                        class="booking-submit-button"
+                    >
+
+                        <span>
+                            Request Appointment
+                        </span>
+
+
+                        <span class="booking-submit-icon">
+
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PREMIUM BOOKING SUCCESS POPUP
+===================================================== -->
+
+<div
+    class="booking-success-popup"
+    id="bookingSuccessPopup"
+    aria-hidden="true"
+>
+
+    <div
+        class="booking-success-backdrop"
+        data-close-success-popup
+    ></div>
+
+
+    <div
+        class="booking-success-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="bookingSuccessTitle"
+    >
+
+        <div class="booking-success-decoration">
+            <span></span>
+            <span></span>
+        </div>
+
+
+        <button
+            type="button"
+            class="booking-success-close"
+            id="bookingSuccessClose"
+            aria-label="Close success message"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+
+        <div class="booking-success-icon-wrapper">
+
+            <div class="booking-success-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+        </div>
+
+
+        <div class="booking-success-eyebrow">
+
+            <span></span>
+
+            <small>
+                Appointment Confirmed
+            </small>
+
+            <span></span>
+
+        </div>
+
+
+        <h2
+            class="booking-success-title"
+            id="bookingSuccessTitle"
+        >
+
+            You're All
+
+            <em>
+                Set!
+            </em>
+
+        </h2>
+
+
+        <p class="booking-success-description">
+
+            Your appointment request has been submitted successfully.
+            Our Trendy Cutz team will contact you shortly.
+
+        </p>
+
+
+        <div class="booking-success-id">
+
+            <span>
+                Booking Reference
+            </span>
+
+            <strong id="successBookingId">
+                TC-000000-0000
+            </strong>
+
+        </div>
+
+
+        <div class="booking-success-details">
+
+
+            <div class="booking-success-detail">
+
+                <span class="booking-success-detail-icon">
+                    <i class="fa-regular fa-user"></i>
+                </span>
+
+                <span class="booking-success-detail-content">
+
+                    <small>
+                        Customer
+                    </small>
+
+                    <strong id="successCustomerName">
+                        Customer Name
+                    </strong>
+
+                </span>
+
+            </div>
+
+
+            <div class="booking-success-detail">
+
+                <span class="booking-success-detail-icon">
+                    <i class="fa-regular fa-calendar"></i>
+                </span>
+
+                <span class="booking-success-detail-content">
+
+                    <small>
+                        Appointment Date
+                    </small>
+
+                    <strong id="successAppointmentDate">
+                        10 July 2026
+                    </strong>
+
+                </span>
+
+            </div>
+
+
+            <div class="booking-success-detail">
+
+                <span class="booking-success-detail-icon">
+                    <i class="fa-regular fa-clock"></i>
+                </span>
+
+                <span class="booking-success-detail-content">
+
+                    <small>
+                        Preferred Time
+                    </small>
+
+                    <strong id="successAppointmentTime">
+                        10:00 AM
+                    </strong>
+
+                </span>
+
+            </div>
+
+
+            <div class="booking-success-detail">
+
+                <span class="booking-success-detail-icon">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                </span>
+
+                <span class="booking-success-detail-content">
+
+                    <small>
+                        Estimated Amount
+                    </small>
+
+                    <strong id="successAppointmentAmount">
+                        ₹0
+                    </strong>
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="booking-success-button"
+            id="bookingSuccessDone"
+        >
+
+            <span>
+                Done
+            </span>
+
+            <span class="booking-success-button-icon">
+                <i class="fa-solid fa-arrow-right"></i>
+            </span>
+
+        </button>
+
+
+        <p class="booking-success-note">
+
+            <i class="fa-solid fa-phone"></i>
+
+            Need assistance? Call us at
+
+            <a href="tel:+919876543210">
+                +91 98765 43210
+            </a>
+
+        </p>
+
+    </div>
+
+</div>

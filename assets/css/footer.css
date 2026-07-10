@@ -1,0 +1,1097 @@
+/* =====================================================
+   TRENDY CUTZ
+   COMPACT PREMIUM FOOTER
+===================================================== */
+
+.footer {
+    position: relative;
+    overflow: hidden;
+    background: #080808;
+    color: #ffffff;
+}
+
+.footer-container {
+    width: min(1280px, calc(100% - 60px));
+    margin: 0 auto;
+}
+
+
+/* =====================================================
+   COMPACT TOP BOOKING CTA
+===================================================== */
+
+.footer-booking-wrapper {
+    position: relative;
+    z-index: 3;
+
+    padding: 45px 30px 0;
+
+    background: #0d0d0d;
+}
+
+.footer-booking-banner {
+    position: relative;
+
+    width: min(1280px, 100%);
+    min-height: 190px;
+
+    margin: 0 auto;
+
+    padding: 38px 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 40px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(201, 151, 62, 0.14),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #181818,
+            #0b0b0b
+        );
+
+    border: 1px solid rgba(201, 151, 62, 0.22);
+}
+
+.footer-booking-banner::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 45px;
+
+    width: 70px;
+    height: 2px;
+
+    background: #c9973e;
+}
+
+.footer-booking-banner::after {
+    content: "";
+
+    position: absolute;
+
+    right: 45px;
+    bottom: 0;
+
+    width: 70px;
+    height: 2px;
+
+    background: #c9973e;
+}
+
+
+/* =====================================================
+   CTA DECORATIONS
+===================================================== */
+
+.footer-booking-decoration {
+    position: absolute;
+
+    color: rgba(201, 151, 62, 0.035);
+
+    pointer-events: none;
+}
+
+.footer-decoration-left {
+    left: -60px;
+    bottom: -100px;
+
+    font-size: 250px;
+
+    transform: rotate(-25deg);
+}
+
+.footer-decoration-right {
+    top: -90px;
+    right: 150px;
+
+    font-size: 210px;
+
+    transform: rotate(30deg);
+}
+
+
+/* =====================================================
+   CTA CONTENT
+===================================================== */
+
+.footer-booking-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 750px;
+}
+
+.footer-booking-eyebrow {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 12px;
+
+    color: #c9973e;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+}
+
+.footer-booking-eyebrow span {
+    width: 35px;
+    height: 1px;
+
+    background: #c9973e;
+}
+
+.footer-booking-content h2 {
+    margin: 0;
+
+    color: #f5f0e7;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(36px, 4vw, 55px);
+
+    font-weight: 600;
+
+    line-height: 1.05;
+
+    letter-spacing: -1px;
+}
+
+.footer-booking-content h2 span {
+    color: #c9973e;
+
+    font-style: italic;
+}
+
+.footer-booking-content p {
+    max-width: 650px;
+
+    margin: 14px 0 0;
+
+    color: #929292;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   CTA BUTTON
+===================================================== */
+
+.footer-booking-button {
+    position: relative;
+    z-index: 2;
+
+    flex: 0 0 auto;
+
+    min-height: 56px;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 25px;
+
+    overflow: hidden;
+
+    padding: 0 7px 0 24px;
+
+    border: 1px solid #c9973e;
+
+    background: #c9973e;
+
+    color: #090909;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.footer-booking-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 35px
+        rgba(201, 151, 62, 0.2);
+}
+
+.footer-booking-button-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #090909;
+
+    color: #c9973e;
+}
+
+
+/* =====================================================
+   MAIN FOOTER
+===================================================== */
+
+.footer-main {
+    position: relative;
+
+    padding: 60px 0 50px;
+}
+
+.footer-main .footer-container {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(260px, 1.35fr)
+        minmax(150px, 0.65fr)
+        minmax(150px, 0.65fr)
+        minmax(250px, 1fr);
+
+    gap: 45px;
+}
+
+
+/* =====================================================
+   BRAND
+===================================================== */
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 13px;
+
+    text-decoration: none;
+}
+
+.footer-logo-icon {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #c9973e;
+
+    color: #090909;
+
+    font-size: 18px;
+}
+
+.footer-logo-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-logo-content strong {
+    color: #f5f0e7;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 26px;
+
+    line-height: 1;
+}
+
+.footer-logo-content strong span {
+    color: #c9973e;
+}
+
+.footer-logo-content small {
+    margin-top: 6px;
+
+    color: #777;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+}
+
+.footer-description {
+    max-width: 380px;
+
+    margin: 20px 0 0;
+
+    color: #8a8a8a;
+
+    font-size: 13px;
+
+    line-height: 1.75;
+}
+
+
+/* =====================================================
+   SOCIALS
+===================================================== */
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 20px;
+}
+
+.footer-socials a {
+    width: 39px;
+    height: 39px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.08);
+
+    background: #101010;
+
+    color: #888;
+
+    font-size: 14px;
+
+    text-decoration: none;
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.footer-socials a:hover {
+    color: #090909;
+
+    background: #c9973e;
+
+    border-color: #c9973e;
+
+    transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   COLUMN HEADINGS
+===================================================== */
+
+.footer-column-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.footer-column-heading > span {
+    color: #c9973e;
+
+    font-size: 10px;
+
+    font-weight: 800;
+}
+
+.footer-column-heading h3 {
+    margin: 0;
+
+    color: #e9e4dc;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 20px;
+
+    font-weight: 600;
+}
+
+.footer-column-heading::after {
+    content: "";
+
+    flex: 1;
+
+    max-width: 25px;
+
+    height: 1px;
+
+    background:
+        rgba(201, 151, 62, 0.35);
+}
+
+
+/* =====================================================
+   FOOTER LINKS
+===================================================== */
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.footer-links li {
+    border-bottom:
+        1px solid
+        rgba(255, 255, 255, 0.035);
+}
+
+.footer-links a,
+.footer-links button {
+    width: 100%;
+
+    min-height: 36px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #858585;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    text-align: left;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        color 0.3s ease,
+        padding-left 0.3s ease;
+}
+
+.footer-links a i,
+.footer-links button i {
+    color: #c9973e;
+
+    font-size: 8px;
+
+    opacity: 0;
+
+    transform: translateX(-6px);
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+.footer-links a:hover,
+.footer-links button:hover {
+    padding-left: 5px;
+
+    color: #c9973e;
+}
+
+.footer-links a:hover i,
+.footer-links button:hover i {
+    opacity: 1;
+
+    transform: translateX(0);
+}
+
+
+/* =====================================================
+   CONTACT
+===================================================== */
+
+.footer-contact-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+.footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+}
+
+.footer-contact-icon {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        rgba(201, 151, 62, 0.07);
+
+    border:
+        1px solid
+        rgba(201, 151, 62, 0.12);
+
+    color: #c9973e;
+
+    font-size: 13px;
+}
+
+.footer-contact-item small {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #666;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.8px;
+
+    text-transform: uppercase;
+}
+
+.footer-contact-item p,
+.footer-contact-item a {
+    margin: 0;
+
+    color: #949494;
+
+    font-size: 13px;
+
+    line-height: 1.55;
+
+    text-decoration: none;
+}
+
+.footer-contact-item a:hover {
+    color: #c9973e;
+}
+
+
+/* =====================================================
+   COMPACT OPENING HOURS
+===================================================== */
+
+.footer-hours-section {
+    border-top:
+        1px solid
+        rgba(255, 255, 255, 0.05);
+
+    border-bottom:
+        1px solid
+        rgba(255, 255, 255, 0.05);
+
+    background: #0b0b0b;
+}
+
+.footer-hours-wrapper {
+    min-height: 90px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+}
+
+.footer-hours-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.footer-hours-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid
+        rgba(201, 151, 62, 0.22);
+
+    color: #c9973e;
+
+    font-size: 14px;
+}
+
+.footer-hours-heading > div,
+.footer-open-status > div {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.footer-hours-heading small,
+.footer-open-status small {
+    color: #666;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+}
+
+.footer-hours-heading strong {
+    color: #ddd8d0;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size: 17px;
+}
+
+.footer-hours-list {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 25px;
+}
+
+.footer-hours-item {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.footer-hours-item span {
+    color: #666;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+}
+
+.footer-hours-item strong {
+    color: #aaa;
+
+    font-size: 12px;
+}
+
+.footer-hours-divider {
+    width: 1px;
+    height: 30px;
+
+    background:
+        rgba(255, 255, 255, 0.07);
+}
+
+
+/* =====================================================
+   OPEN STATUS
+===================================================== */
+
+.footer-open-status {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 10px 15px;
+
+    border:
+        1px solid
+        rgba(201, 151, 62, 0.13);
+
+    background:
+        rgba(201, 151, 62, 0.035);
+}
+
+.footer-status-dot {
+    position: relative;
+
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #c9973e;
+}
+
+.footer-open-status strong {
+    color: #c9973e;
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   COMPACT BOTTOM
+===================================================== */
+
+.footer-bottom {
+    background: #070707;
+}
+
+.footer-bottom-wrapper {
+    min-height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 25px;
+}
+
+.footer-bottom-wrapper p {
+    margin: 0;
+
+    color: #666;
+
+    font-size: 11px;
+}
+
+.footer-bottom-wrapper p strong {
+    color: #999;
+}
+
+.footer-bottom-links {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+}
+
+.footer-bottom-links a {
+    color: #707070;
+
+    font-size: 11px;
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.footer-bottom-links a:hover {
+    color: #c9973e;
+}
+
+.footer-bottom-links span {
+    width: 3px;
+    height: 3px;
+
+    border-radius: 50%;
+
+    background: #c9973e;
+}
+
+.footer-credit {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+}
+
+.footer-credit i {
+    color: #c9973e;
+}
+
+
+/* =====================================================
+   BACK TO TOP
+===================================================== */
+
+.footer-back-to-top {
+    position: fixed;
+
+    right: 22px;
+    bottom: 22px;
+
+    z-index: 100;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid
+        rgba(201, 151, 62, 0.3);
+
+    background: #101010;
+
+    color: #c9973e;
+
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(15px);
+
+    transition:
+        0.3s ease;
+}
+
+.footer-back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+.footer-back-to-top:hover {
+    background: #c9973e;
+
+    color: #090909;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .footer-main .footer-container {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-booking-banner {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .footer-hours-wrapper {
+        flex-wrap: wrap;
+
+        padding: 25px 0;
+    }
+
+    .footer-hours-list {
+        order: 3;
+
+        width: 100%;
+
+        flex-basis: 100%;
+
+        justify-content: flex-start;
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 650px) {
+
+    .footer-container {
+        width: calc(100% - 36px);
+    }
+
+    .footer-booking-wrapper {
+        padding:
+            30px
+            18px
+            0;
+    }
+
+    .footer-booking-banner {
+        min-height: auto;
+
+        padding:
+            32px
+            24px;
+
+        gap: 28px;
+    }
+
+    .footer-booking-content h2 {
+        font-size: 36px;
+    }
+
+    .footer-booking-content p {
+        font-size: 13px;
+    }
+
+    .footer-booking-button {
+        width: 100%;
+
+        justify-content:
+            space-between;
+    }
+
+    .footer-main {
+        padding:
+            45px
+            0
+            40px;
+    }
+
+    .footer-main .footer-container {
+        grid-template-columns: 1fr;
+
+        gap: 38px;
+    }
+
+    .footer-description {
+        font-size: 13px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+        font-size: 14px;
+    }
+
+    .footer-contact-item p,
+    .footer-contact-item a {
+        font-size: 13px;
+    }
+
+    .footer-hours-wrapper {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        padding: 28px 0;
+    }
+
+    .footer-hours-list {
+        width: 100%;
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+    .footer-hours-divider {
+        width: 100%;
+        height: 1px;
+    }
+
+    .footer-open-status {
+        width: 100%;
+    }
+
+    .footer-bottom-wrapper {
+        min-height: auto;
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 14px;
+
+        padding: 20px 0;
+    }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 400px) {
+
+    .footer-booking-content h2 {
+        font-size: 32px;
+    }
+
+    .footer-booking-banner {
+        padding:
+            30px
+            20px;
+    }
+
+    .footer-bottom-links {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 8px;
+    }
+
+    .footer-bottom-links span {
+        display: none;
+    }
+
+}
+
+
+.footer-credit {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    color: #666;
+    font-size: 11px;
+}
+
+.footer-credit a {
+    color: #c9973e;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.footer-credit a:hover {
+    color: #f5f0e7;
+}

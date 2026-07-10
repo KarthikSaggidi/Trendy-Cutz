@@ -1,0 +1,782 @@
+/* ==================================================
+   ROOT VARIABLES
+================================================== */
+
+:root {
+
+    /* Colors */
+
+    --color-black: #070707;
+
+    --color-dark: #0c0c0c;
+
+    --color-dark-light: #141414;
+
+    --color-card: #181818;
+
+    --color-white: #ffffff;
+
+    --color-ivory: #f6f2e9;
+
+    --color-text: #c9c9c9;
+
+    --color-muted: #888888;
+
+    --color-gold: #d6a64a;
+
+    --color-gold-light: #efc875;
+
+    --color-border: rgba(255, 255, 255, 0.1);
+
+
+    /* Fonts */
+
+    --font-primary: "DM Sans", sans-serif;
+
+    --font-heading: "Playfair Display", serif;
+
+
+    /* Layout */
+
+    --container-width: 1380px;
+
+    --navbar-height: 92px;
+
+
+    /* Transitions */
+
+    --transition-fast: 0.25s ease;
+
+    --transition-normal: 0.4s ease;
+
+}
+
+
+/* ==================================================
+   RESET
+================================================== */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    background: var(--color-black);
+
+    color: var(--color-white);
+
+    font-family: var(--font-primary);
+
+    overflow-x: hidden;
+
+    -webkit-font-smoothing: antialiased;
+
+}
+
+
+body.menu-open {
+
+    overflow: hidden;
+
+}
+
+
+img {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 100%;
+
+}
+
+
+a {
+
+    color: inherit;
+
+    text-decoration: none;
+
+}
+
+
+ul {
+
+    list-style: none;
+
+}
+
+
+button,
+input,
+textarea,
+select {
+
+    font: inherit;
+
+}
+
+
+button {
+
+    border: none;
+
+    outline: none;
+
+    cursor: pointer;
+
+}
+
+
+/* ==================================================
+   GENERAL CONTAINER
+================================================== */
+
+.container {
+
+    width: min(
+        calc(100% - 48px),
+        var(--container-width)
+    );
+
+    margin-inline: auto;
+
+}
+
+
+/* ==================================================
+   SELECTION
+================================================== */
+
+::selection {
+
+    background: var(--color-gold);
+
+    color: var(--color-black);
+
+}
+
+
+/* ==================================================
+   SCROLLBAR
+================================================== */
+
+::-webkit-scrollbar {
+
+    width: 8px;
+
+}
+
+
+::-webkit-scrollbar-track {
+
+    background: var(--color-black);
+
+}
+
+
+::-webkit-scrollbar-thumb {
+
+    background: var(--color-gold);
+
+    border-radius: 10px;
+
+}
+
+
+/* ==================================================
+   TEMPORARY SECTION
+================================================== */
+
+.temporary-section {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 140px 24px 80px;
+
+    text-align: center;
+
+    background:
+
+        radial-gradient(
+            circle at 50% 30%,
+            rgba(214, 166, 74, 0.15),
+            transparent 35%
+        ),
+
+        var(--color-black);
+
+}
+
+
+.temporary-section > div {
+
+    max-width: 800px;
+
+}
+
+
+.temporary-label {
+
+    display: inline-block;
+
+    margin-bottom: 20px;
+
+    color: var(--color-gold);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+}
+
+
+.temporary-section h1 {
+
+    margin-bottom: 20px;
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(46px, 7vw, 90px);
+
+    line-height: 1;
+
+}
+
+
+.temporary-section p {
+
+    color: var(--color-text);
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+}
+
+
+
+
+
+
+/* ============================================================
+   TRENDY CUTZ
+   PREMIUM FLOATING WHATSAPP BUTTON
+============================================================ */
+
+
+/* ============================================================
+   MAIN WHATSAPP WRAPPER
+============================================================ */
+
+.floating-whatsapp {
+    position: fixed;
+
+    right: 28px;
+    bottom: 28px;
+
+    z-index: 950;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    text-decoration: none;
+
+    isolation: isolate;
+}
+
+
+/* ============================================================
+   WHATSAPP ICON
+============================================================ */
+
+.floating-whatsapp-icon {
+    position: relative;
+
+    z-index: 3;
+
+    width: 58px;
+    height: 58px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2ed66f 0%,
+            #25d366 45%,
+            #18a94f 100%
+        );
+
+    color: #ffffff;
+
+    font-size: 27px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.35),
+        0 8px 25px rgba(37, 211, 102, 0.18);
+
+    transition:
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.4s ease,
+        background 0.4s ease;
+}
+
+
+/* ============================================================
+   GOLD DETAIL
+============================================================ */
+
+.floating-whatsapp-icon::before {
+    content: "";
+
+    position: absolute;
+
+    inset: -5px;
+
+    z-index: -1;
+
+    border: 1px solid rgba(201, 151, 62, 0.28);
+
+    border-radius: 50%;
+
+    transition:
+        inset 0.4s ease,
+        border-color 0.4s ease;
+}
+
+
+/* ============================================================
+   PULSE EFFECT
+============================================================ */
+
+.floating-whatsapp-pulse {
+    position: absolute;
+
+    right: 0;
+    top: 50%;
+
+    width: 58px;
+    height: 58px;
+
+    z-index: 1;
+
+    border-radius: 50%;
+
+    background: rgba(37, 211, 102, 0.25);
+
+    transform: translateY(-50%);
+
+    animation:
+        trendyWhatsappPulse
+        2.4s
+        ease-out
+        infinite;
+
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   TOOLTIP
+============================================================ */
+
+.floating-whatsapp-tooltip {
+    position: relative;
+
+    z-index: 4;
+
+    min-width: 138px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 2px;
+
+    padding:
+        10px
+        15px;
+
+    border:
+        1px solid
+        rgba(201, 151, 62, 0.18);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(20, 20, 18, 0.97),
+            rgba(8, 8, 8, 0.98)
+        );
+
+    box-shadow:
+        0 12px 35px
+        rgba(0, 0, 0, 0.32);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateX(15px);
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease,
+        transform 0.4s
+        cubic-bezier(0.22, 1, 0.36, 1);
+
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   TOOLTIP ARROW
+============================================================ */
+
+.floating-whatsapp-tooltip::after {
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+    right: -6px;
+
+    width: 11px;
+    height: 11px;
+
+    background: #0d0d0c;
+
+    border-top:
+        1px solid
+        rgba(201, 151, 62, 0.18);
+
+    border-right:
+        1px solid
+        rgba(201, 151, 62, 0.18);
+
+    transform:
+        translateY(-50%)
+        rotate(45deg);
+}
+
+
+/* ============================================================
+   TOOLTIP SMALL TEXT
+============================================================ */
+
+.floating-whatsapp-tooltip small {
+    color: #777777;
+
+    font-family:
+        "DM Sans",
+        sans-serif;
+
+    font-size: 7px;
+    font-weight: 700;
+
+    letter-spacing: 1.2px;
+
+    text-transform: uppercase;
+}
+
+
+/* ============================================================
+   TOOLTIP MAIN TEXT
+============================================================ */
+
+.floating-whatsapp-tooltip strong {
+    color: #f5f0e7;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   HOVER EFFECTS
+============================================================ */
+
+.floating-whatsapp:hover
+.floating-whatsapp-tooltip {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateX(0);
+}
+
+
+.floating-whatsapp:hover
+.floating-whatsapp-icon {
+    transform:
+        translateY(-4px)
+        scale(1.06);
+
+    box-shadow:
+        0 18px 45px
+        rgba(0, 0, 0, 0.4),
+        0 12px 35px
+        rgba(37, 211, 102, 0.28);
+}
+
+
+.floating-whatsapp:hover
+.floating-whatsapp-icon::before {
+    inset: -8px;
+
+    border-color:
+        rgba(201, 151, 62, 0.5);
+}
+
+
+/* ============================================================
+   ICON ANIMATION
+============================================================ */
+
+.floating-whatsapp:hover
+.floating-whatsapp-icon i {
+    animation:
+        trendyWhatsappIcon
+        0.6s
+        ease;
+}
+
+
+/* ============================================================
+   PULSE ANIMATION
+============================================================ */
+
+@keyframes trendyWhatsappPulse {
+
+    0% {
+        opacity: 0.7;
+
+        transform:
+            translateY(-50%)
+            scale(1);
+    }
+
+    70% {
+        opacity: 0;
+
+        transform:
+            translateY(-50%)
+            scale(1.65);
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translateY(-50%)
+            scale(1.65);
+    }
+
+}
+
+
+/* ============================================================
+   ICON ANIMATION
+============================================================ */
+
+@keyframes trendyWhatsappIcon {
+
+    0% {
+        transform: rotate(0);
+    }
+
+    30% {
+        transform: rotate(-12deg);
+    }
+
+    60% {
+        transform: rotate(10deg);
+    }
+
+    100% {
+        transform: rotate(0);
+    }
+
+}
+
+
+/* ============================================================
+   TABLET
+============================================================ */
+
+@media (max-width: 768px) {
+
+    .floating-whatsapp {
+        right: 20px;
+        bottom: 20px;
+    }
+
+
+    .floating-whatsapp-icon {
+        width: 54px;
+        height: 54px;
+
+        font-size: 25px;
+    }
+
+
+    .floating-whatsapp-pulse {
+        width: 54px;
+        height: 54px;
+    }
+
+}
+
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 576px) {
+
+    .floating-whatsapp {
+        right: 16px;
+        bottom: 16px;
+    }
+
+
+    .floating-whatsapp-icon {
+        width: 50px;
+        height: 50px;
+
+        font-size: 23px;
+    }
+
+
+    .floating-whatsapp-pulse {
+        width: 50px;
+        height: 50px;
+    }
+
+
+    /* Hide tooltip on touch devices */
+
+    .floating-whatsapp-tooltip {
+        display: none;
+    }
+
+}
+
+
+/* ============================================================
+   VERY SMALL MOBILE
+============================================================ */
+
+@media (max-width: 360px) {
+
+    .floating-whatsapp {
+        right: 13px;
+        bottom: 13px;
+    }
+
+
+    .floating-whatsapp-icon {
+        width: 47px;
+        height: 47px;
+
+        font-size: 21px;
+    }
+
+
+    .floating-whatsapp-pulse {
+        width: 47px;
+        height: 47px;
+    }
+
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .floating-whatsapp-pulse {
+        animation: none;
+    }
+
+
+    .floating-whatsapp:hover
+    .floating-whatsapp-icon i {
+        animation: none;
+    }
+
+}
+
+
+
+/* ============================================================
+   COMPLETELY REMOVE BACK TO TOP BUTTON
+============================================================ */
+
+.footer-scroll-top,
+.footer-back-to-top,
+.scroll-to-top,
+.scroll-top,
+.back-to-top,
+.back-to-top-button,
+.scroll-top-button,
+#scrollToTop,
+#scrollTop,
+#backToTop,
+button[aria-label="Back to top"],
+button[aria-label="Scroll to top"],
+a[aria-label="Back to top"],
+a[aria-label="Scroll to top"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}

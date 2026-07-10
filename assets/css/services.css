@@ -1,0 +1,1011 @@
+/* =====================================================
+   SERVICES SECTION
+===================================================== */
+
+.services-section {
+    position: relative;
+    overflow: hidden;
+    padding: 110px 0;
+    background: #0c0c0c;
+}
+
+.services-container {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.services-header {
+    margin-bottom: 42px;
+}
+
+.services-heading-row {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: end;
+    gap: 70px;
+}
+
+.services-title {
+    margin: 0;
+    color: #fff;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(42px, 5vw, 64px);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -2px;
+}
+
+.services-title span {
+    display: block;
+    color: #c9973e;
+    font-style: italic;
+}
+
+.services-intro {
+    margin: 0;
+    color: #888;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   FILTERS
+===================================================== */
+
+.service-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+}
+
+.service-filter {
+    padding: 9px 16px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: transparent;
+    color: #888;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.service-filter:hover,
+.service-filter.active {
+    background: #c9973e;
+    border-color: #c9973e;
+    color: #080808;
+}
+
+
+/* =====================================================
+   GRID
+===================================================== */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+
+/* =====================================================
+   SERVICE CARD
+===================================================== */
+
+.service-card {
+    position: relative;
+    min-height: 280px;
+    padding: 24px 21px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #111;
+    border: 1px solid rgba(255,255,255,.07);
+    cursor: pointer;
+
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        background .35s ease;
+}
+
+.service-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(201,151,62,.1),
+            transparent 40%
+        );
+    opacity: 0;
+    transition: .35s ease;
+}
+
+.service-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: #c9973e;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: .4s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    background: #151515;
+    border-color: rgba(201,151,62,.35);
+}
+
+.service-card:hover::before {
+    opacity: 1;
+}
+
+.service-card:hover::after {
+    transform: scaleX(1);
+}
+
+.service-number {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    color: rgba(255,255,255,.07);
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+}
+
+.service-icon {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 27px;
+    border: 1px solid rgba(201,151,62,.35);
+    color: #c9973e;
+    font-size: 17px;
+    transition: .35s ease;
+}
+
+.service-card:hover .service-icon {
+    background: #c9973e;
+    color: #080808;
+    transform: rotate(-5deg);
+}
+
+.service-category {
+    position: relative;
+    margin-bottom: 8px;
+    color: #c9973e;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.service-card h3 {
+    position: relative;
+    margin: 0 0 10px;
+    color: #fff;
+    font-family: "Playfair Display", serif;
+    font-size: 20px;
+}
+
+.service-card > p {
+    position: relative;
+    margin: 0;
+    color: #777;
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+.service-card-footer {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.service-price span {
+    display: block;
+    margin-bottom: 3px;
+    color: #666;
+    font-size: 8px;
+    text-transform: uppercase;
+}
+
+.service-price strong {
+    color: #fff;
+    font-size: 17px;
+}
+
+.service-details-button {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(201,151,62,.4);
+    background: transparent;
+    color: #c9973e;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.service-card:hover .service-details-button {
+    background: #c9973e;
+    color: #080808;
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.service-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity .35s ease,
+        visibility .35s ease;
+}
+
+.service-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.service-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.9);
+    backdrop-filter: blur(8px);
+}
+
+.service-modal-container {
+    position: relative;
+
+    width: min(1050px, 100%);
+    max-height: 90vh;
+
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+
+    overflow-y: auto;
+
+    background: #101010;
+
+    border: 1px solid rgba(201,151,62,.2);
+
+    box-shadow: 0 40px 100px rgba(0,0,0,.8);
+
+    transform: translateY(30px) scale(.97);
+
+    transition: transform .4s ease;
+}
+
+.service-modal.active .service-modal-container {
+    transform: translateY(0) scale(1);
+}
+
+
+/* =====================================================
+   CLOSE BUTTON
+===================================================== */
+
+.service-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,.1);
+    background: #171717;
+    color: #fff;
+
+    cursor: pointer;
+    z-index: 20;
+
+    transition: .3s ease;
+}
+
+.service-modal-close:hover {
+    background: #c9973e;
+    color: #080808;
+}
+
+
+/* =====================================================
+   MODAL LEFT
+===================================================== */
+
+.service-modal-sidebar {
+    padding: 55px 40px;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(201,151,62,.12),
+            transparent 45%
+        ),
+        #0b0b0b;
+}
+
+.modal-service-icon {
+    width: 62px;
+    height: 62px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 32px;
+
+    border: 1px solid rgba(201,151,62,.4);
+
+    color: #c9973e;
+
+    font-size: 23px;
+}
+
+.modal-category {
+    display: block;
+    margin-bottom: 10px;
+    color: #c9973e;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.service-modal-sidebar h2 {
+    margin: 0 0 18px;
+    color: #fff;
+    font-family: "Playfair Display", serif;
+    font-size: 38px;
+    line-height: 1.1;
+}
+
+.modal-description {
+    margin: 0;
+    color: #888;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   SELECTED SUMMARY
+===================================================== */
+
+.selected-service-summary {
+    margin-top: 35px;
+    padding: 20px;
+
+    background: rgba(201,151,62,.06);
+
+    border:
+        1px solid
+        rgba(201,151,62,.18);
+}
+
+.selected-summary-label {
+    display: block;
+    margin-bottom: 10px;
+    color: #777;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.selected-service-summary > strong {
+    display: block;
+    color: #fff;
+    font-size: 14px;
+}
+
+.selected-summary-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 18px;
+    padding-top: 15px;
+
+    border-top:
+        1px solid
+        rgba(255,255,255,.08);
+}
+
+.selected-summary-bottom span {
+    color: #777;
+    font-size: 10px;
+}
+
+.selected-summary-bottom strong {
+    color: #c9973e;
+    font-size: 20px;
+}
+
+
+/* =====================================================
+   BOOK BUTTON
+===================================================== */
+
+.modal-book-button {
+    width: 100%;
+
+    margin-top: 18px;
+    padding: 16px 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border: none;
+
+    background: #c9973e;
+
+    color: #080808;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: .3s ease;
+}
+
+.modal-book-button:hover {
+    background: #dfb35e;
+}
+
+.modal-book-button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+
+/* =====================================================
+   MODAL RIGHT
+===================================================== */
+
+.service-modal-content {
+    padding: 55px 45px;
+}
+
+.modal-options-header {
+    margin-bottom: 28px;
+}
+
+.modal-section-label {
+    color: #c9973e;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+.modal-options-header h3 {
+    margin: 7px 0 8px;
+    color: #fff;
+    font-family: "Playfair Display", serif;
+    font-size: 27px;
+}
+
+.modal-options-header p {
+    margin: 0;
+    color: #777;
+    font-size: 11px;
+}
+
+
+/* =====================================================
+   OPTION GROUP
+===================================================== */
+
+.service-option-groups {
+    display: grid;
+    gap: 10px;
+}
+
+.service-option-group {
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.option-group-header {
+    width: 100%;
+
+    padding: 16px 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border: none;
+
+    background: #151515;
+
+    color: #fff;
+
+    cursor: pointer;
+}
+
+.option-group-header span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.option-group-header i {
+    color: #c9973e;
+    font-size: 10px;
+    transition: transform .3s ease;
+}
+
+.option-group-header.active i {
+    transform: rotate(180deg);
+}
+
+.option-group-content {
+    display: none;
+    padding: 7px;
+}
+
+.option-group-content.active {
+    display: grid;
+    gap: 5px;
+}
+
+
+/* =====================================================
+   SERVICE OPTION
+===================================================== */
+
+.service-option {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        28px 1fr auto;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 11px 12px;
+
+    border:
+        1px solid
+        transparent;
+
+    background: transparent;
+
+    color: #999;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: .25s ease;
+}
+
+.service-option:hover {
+    background: #171717;
+    color: #fff;
+}
+
+.service-option.selected {
+    background: rgba(201,151,62,.08);
+    border-color: rgba(201,151,62,.35);
+    color: #fff;
+}
+
+.service-option-check {
+    width: 20px;
+    height: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid
+        rgba(255,255,255,.15);
+
+    font-size: 7px;
+
+    color: transparent;
+}
+
+.service-option.selected
+.service-option-check {
+    background: #c9973e;
+    border-color: #c9973e;
+    color: #080808;
+}
+
+.service-option-name {
+    font-size: 11px;
+}
+
+.service-option strong {
+    color: #c9973e;
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   SERVICE INFORMATION
+===================================================== */
+
+.service-information {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+.service-information-item {
+    padding: 16px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.07);
+}
+
+.service-information-item i {
+    margin-bottom: 12px;
+    color: #c9973e;
+    font-size: 16px;
+}
+
+.service-information-item span {
+    display: block;
+    margin-bottom: 7px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.service-information-item p {
+    margin: 0;
+    color: #666;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .services-heading-row {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 750px) {
+
+    .services-section {
+        padding: 80px 0;
+    }
+
+    .services-container {
+        width: calc(100% - 30px);
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 10px;
+    }
+
+    .service-card {
+        min-height: 260px;
+        padding: 20px 16px;
+    }
+
+    .service-modal {
+        padding: 10px;
+    }
+
+    .service-modal-container {
+        grid-template-columns: 1fr;
+        max-height: 95vh;
+    }
+
+    .service-modal-sidebar {
+        padding: 45px 25px 28px;
+    }
+
+    .service-modal-content {
+        padding: 35px 25px;
+    }
+
+    .service-information {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 450px) {
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        min-height: 245px;
+    }
+
+    .service-modal-sidebar h2 {
+        font-size: 31px;
+    }
+
+}
+
+
+
+/* =====================================================
+   SERVICE HORIZONTAL SLIDER
+===================================================== */
+
+.card-slider-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.services-grid {
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+
+    width: 100%;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 12px 4px 28px;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    cursor: grab;
+}
+
+.services-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.services-grid.is-dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+}
+
+.services-grid .service-card {
+    flex: 0 0 280px;
+    width: 280px;
+
+    scroll-snap-align: start;
+    user-select: none;
+}
+
+.slider-arrow {
+    position: absolute;
+
+    top: 50%;
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(201, 151, 62, 0.4);
+
+    background: rgba(10, 10, 10, 0.95);
+
+    color: #c9973e;
+
+    transform: translateY(-50%);
+
+    cursor: pointer;
+
+    z-index: 20;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.slider-arrow:hover {
+    background: #c9973e;
+    border-color: #c9973e;
+    color: #080808;
+}
+
+.slider-arrow-left {
+    left: -23px;
+}
+
+.slider-arrow-right {
+    right: -23px;
+}
+
+@media (max-width: 1000px) {
+
+    .services-grid .service-card {
+        flex-basis: 260px;
+        width: 260px;
+    }
+
+    .slider-arrow-left {
+        left: 5px;
+    }
+
+    .slider-arrow-right {
+        right: 5px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .services-grid {
+        gap: 12px;
+        padding-bottom: 22px;
+    }
+
+    .services-grid .service-card {
+        flex: 0 0 84%;
+        width: 84%;
+    }
+
+    .slider-arrow {
+        display: none;
+    }
+
+}
+
+
+
+/* =====================================================
+   FIX SLIDER BUTTON CLICKS
+===================================================== */
+
+.card-slider-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.horizontal-card-slider {
+    position: relative;
+    z-index: 1;
+}
+
+.slider-arrow {
+    position: absolute;
+
+    top: 50%;
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #111111;
+
+    border: 1px solid rgba(201, 151, 62, 0.5);
+
+    color: #c9973e;
+
+    transform: translateY(-50%);
+
+    cursor: pointer;
+
+    z-index: 100;
+
+    pointer-events: auto;
+
+    transition: 0.3s ease;
+}
+
+.slider-arrow:hover {
+    background: #c9973e;
+
+    color: #080808;
+
+    border-color: #c9973e;
+
+    transform:
+        translateY(-50%)
+        scale(1.08);
+}
+
+.slider-arrow-left {
+    left: -23px;
+}
+
+.slider-arrow-right {
+    right: -23px;
+}
+
+@media (max-width: 1200px) {
+
+    .slider-arrow-left {
+        left: 8px;
+    }
+
+    .slider-arrow-right {
+        right: 8px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .slider-arrow {
+        display: none;
+    }
+
+}

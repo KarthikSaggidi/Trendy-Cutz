@@ -1,0 +1,673 @@
+/* =====================================================
+   ABOUT SECTION
+===================================================== */
+
+.about-section {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 15% 30%,
+            rgba(201, 151, 62, 0.08),
+            transparent 30%
+        ),
+        #080808;
+
+    padding: 130px 0;
+}
+
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.about-container {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+
+    align-items: center;
+
+    gap: 100px;
+}
+
+
+/* =====================================================
+   IMAGE AREA
+===================================================== */
+
+.about-visual {
+    position: relative;
+
+    min-height: 620px;
+}
+
+
+/* MAIN IMAGE */
+
+.about-image-main {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 78%;
+    height: 530px;
+
+    overflow: hidden;
+
+    border-radius: 4px;
+}
+
+
+.about-image-main::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.4),
+            transparent 50%
+        );
+}
+
+
+.about-image-main img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform 0.8s ease;
+}
+
+
+.about-image-main:hover img {
+    transform: scale(1.05);
+}
+
+
+/* SECONDARY IMAGE */
+
+.about-image-secondary {
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+
+    width: 52%;
+    height: 290px;
+
+    overflow: hidden;
+
+    border: 8px solid #080808;
+
+    box-shadow:
+        0 25px 60px
+        rgba(0, 0, 0, 0.5);
+
+    z-index: 2;
+}
+
+
+.about-image-secondary img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform 0.8s ease;
+}
+
+
+.about-image-secondary:hover img {
+    transform: scale(1.08);
+}
+
+
+/* =====================================================
+   EXPERIENCE BADGE
+===================================================== */
+
+.about-experience {
+    position: absolute;
+
+    left: -35px;
+    bottom: 40px;
+
+    width: 175px;
+    height: 175px;
+
+    background: #c9973e;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    z-index: 4;
+
+    box-shadow:
+        0 20px 50px
+        rgba(0, 0, 0, 0.4);
+}
+
+
+.experience-number {
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size: 52px;
+    line-height: 1;
+
+    font-weight: 700;
+
+    color: #080808;
+}
+
+
+.experience-text {
+    margin-top: 10px;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+
+    color: #080808;
+}
+
+
+/* =====================================================
+   DECORATIVE SCISSORS
+===================================================== */
+
+.about-scissors {
+    position: absolute;
+
+    top: 35px;
+    right: 10px;
+
+    font-size: 90px;
+
+    color:
+        rgba(201, 151, 62, 0.09);
+
+    transform: rotate(-35deg);
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.about-content {
+    position: relative;
+}
+
+
+/* =====================================================
+   SECTION EYEBROW
+===================================================== */
+
+.section-eyebrow {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+
+.section-eyebrow-line {
+    width: 45px;
+    height: 1px;
+
+    background: #c9973e;
+}
+
+
+.section-eyebrow span:last-child {
+    color: #c9973e;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+}
+
+
+/* =====================================================
+   TITLE
+===================================================== */
+
+.about-title {
+    max-width: 620px;
+
+    margin: 0 0 30px;
+
+    color: #ffffff;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size: clamp(
+        42px,
+        5vw,
+        68px
+    );
+
+    line-height: 1.05;
+
+    font-weight: 600;
+
+    letter-spacing: -2px;
+}
+
+
+.about-title span {
+    display: block;
+
+    color: #c9973e;
+
+    font-style: italic;
+}
+
+
+/* =====================================================
+   DESCRIPTION
+===================================================== */
+
+.about-description {
+    max-width: 600px;
+
+    margin-bottom: 18px;
+
+    color: #999999;
+
+    font-size: 16px;
+
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   FEATURES
+===================================================== */
+
+.about-features {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 28px 30px;
+
+    margin-top: 40px;
+}
+
+
+.about-feature {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 16px;
+}
+
+
+.about-feature-icon {
+    width: 48px;
+    min-width: 48px;
+
+    height: 48px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid
+        rgba(201, 151, 62, 0.35);
+
+    color: #c9973e;
+
+    font-size: 17px;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+.about-feature:hover
+.about-feature-icon {
+    background: #c9973e;
+
+    color: #080808;
+
+    transform: rotate(-5deg);
+}
+
+
+.about-feature h3 {
+    margin: 0 0 8px;
+
+    color: #ffffff;
+
+    font-size: 15px;
+
+    font-weight: 700;
+}
+
+
+.about-feature p {
+    margin: 0;
+
+    color: #777777;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.about-button {
+    width: fit-content;
+
+    margin-top: 45px;
+
+    padding: 17px 26px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    background: #c9973e;
+
+    color: #080808;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.about-button i {
+    transition:
+        transform 0.3s ease;
+}
+
+
+.about-button:hover {
+    background: #ddb05c;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 35px
+        rgba(201, 151, 62, 0.2);
+}
+
+
+.about-button:hover i {
+    transform: translateX(5px);
+}
+
+
+/* =====================================================
+   DESKTOP RESPONSIVE
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .about-container {
+        gap: 60px;
+    }
+
+
+    .about-visual {
+        min-height: 570px;
+    }
+
+
+    .about-image-main {
+        height: 480px;
+    }
+
+
+    .about-experience {
+        left: -15px;
+    }
+
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .about-section {
+        padding: 100px 0;
+    }
+
+
+    .about-container {
+        grid-template-columns: 1fr;
+
+        gap: 70px;
+    }
+
+
+    .about-visual {
+        width: 100%;
+
+        max-width: 650px;
+
+        min-height: 600px;
+
+        margin: 0 auto;
+    }
+
+
+    .about-image-main {
+        width: 78%;
+        height: 520px;
+    }
+
+
+    .about-image-secondary {
+        width: 48%;
+        height: 280px;
+    }
+
+
+    .about-content {
+        max-width: 700px;
+    }
+
+
+    .about-title {
+        max-width: 700px;
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .about-section {
+        padding: 80px 0;
+    }
+
+
+    .about-container {
+        width:
+            min(
+                100% - 32px,
+                1180px
+            );
+
+        gap: 55px;
+    }
+
+
+    .about-visual {
+        min-height: 470px;
+    }
+
+
+    .about-image-main {
+        width: 88%;
+        height: 400px;
+    }
+
+
+    .about-image-secondary {
+        width: 53%;
+        height: 205px;
+
+        border-width: 5px;
+    }
+
+
+    .about-experience {
+        left: -5px;
+        bottom: 20px;
+
+        width: 125px;
+        height: 125px;
+    }
+
+
+    .experience-number {
+        font-size: 38px;
+    }
+
+
+    .experience-text {
+        font-size: 9px;
+    }
+
+
+    .about-scissors {
+        display: none;
+    }
+
+
+    .section-eyebrow {
+        margin-bottom: 20px;
+    }
+
+
+    .section-eyebrow span:last-child {
+        font-size: 10px;
+
+        letter-spacing: 2px;
+    }
+
+
+    .about-title {
+        margin-bottom: 25px;
+
+        font-size: 42px;
+
+        letter-spacing: -1px;
+    }
+
+
+    .about-description {
+        font-size: 14px;
+
+        line-height: 1.8;
+    }
+
+
+    .about-features {
+        grid-template-columns: 1fr;
+
+        gap: 24px;
+
+        margin-top: 35px;
+    }
+
+
+    .about-button {
+        margin-top: 35px;
+    }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 400px) {
+
+    .about-visual {
+        min-height: 430px;
+    }
+
+
+    .about-image-main {
+        height: 360px;
+    }
+
+
+    .about-image-secondary {
+        height: 180px;
+    }
+
+
+    .about-title {
+        font-size: 36px;
+    }
+
+}
