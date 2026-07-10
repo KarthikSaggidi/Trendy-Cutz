@@ -58,9 +58,29 @@ function initBooking() {
         form?.querySelector('button[type="submit"]');
 
 
+    /* =====================================================
+       TUESDAY CLOSED POPUP
+    ===================================================== */
+
+    const closedPopup =
+        document.getElementById("bookingClosedPopup");
+
+    const closedPopupClose =
+        document.getElementById("bookingClosedClose");
+
+    const closedChooseDateButton =
+        document.getElementById("bookingClosedChooseDate");
+
+
+    /* =====================================================
+       REQUIRED ELEMENT CHECK
+    ===================================================== */
+
     if (!modal) {
 
-        console.error("Booking modal not found.");
+        console.error(
+            "Booking modal not found."
+        );
 
         return;
 
@@ -69,7 +89,9 @@ function initBooking() {
 
     if (!form) {
 
-        console.error("Booking form not found.");
+        console.error(
+            "Booking form not found."
+        );
 
         return;
 
@@ -239,7 +261,7 @@ function initBooking() {
 
 
     /* =====================================================
-       REAL-TIME NAME VALIDATION
+       NAME VALIDATION
     ===================================================== */
 
     if (nameInput) {
@@ -267,7 +289,7 @@ function initBooking() {
 
 
     /* =====================================================
-       REAL-TIME PHONE VALIDATION
+       PHONE VALIDATION
     ===================================================== */
 
     if (phoneInput) {
@@ -308,23 +330,531 @@ function initBooking() {
 
 
     /* =====================================================
+       GET LOCAL DATE STRING
+    ===================================================== */
+
+    function getLocalDateString(
+        date = new Date()
+    ) {
+
+        const year =
+            date.getFullYear();
+
+        const month =
+            String(
+                date.getMonth() + 1
+            ).padStart(2, "0");
+
+        const day =
+            String(
+                date.getDate()
+            ).padStart(2, "0");
+
+
+        return (
+            `${year}-${month}-${day}`
+        );
+
+    }
+
+
+    /* =====================================================
+       SET MINIMUM DATE
+    ===================================================== */
+
+    function setMinimumDate() {
+
+        if (!dateInput) {
+            return;
+        }
+
+
+        dateInput.min =
+            getLocalDateString();
+
+    }
+
+
+    /* =====================================================
+       CHECK TUESDAY
+    ===================================================== */
+
+    function isTuesday(dateValue) {
+
+        if (!dateValue) {
+            return false;
+        }
+
+
+        const selectedDate =
+            new Date(
+                `${dateValue}T00:00:00`
+            );
+
+
+        return (
+            selectedDate.getDay() === 2
+        );
+
+    }
+
+
+    /* =====================================================
+       CONVERT TIME TO MINUTES
+
+       Examples:
+
+       10:00 AM = 600
+       11:30 AM = 690
+       1:00 PM  = 780
+    ===================================================== */
+
+    function convertTimeToMinutes(
+        timeString
+    ) {
+
+        if (!timeString) {
+            return null;
+        }
+
+
+        const match =
+            timeString
+                .trim()
+                .match(
+                    /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i
+                );
+
+
+        if (!match) {
+            return null;
+        }
+
+
+        let hours =
+            Number(match[1]);
+
+        const minutes =
+            Number(match[2]);
+
+        const period =
+            match[3].toUpperCase();
+
+
+        if (
+            period === "AM" &&
+            hours === 12
+        ) {
+
+            hours = 0;
+
+        }
+
+
+        if (
+            period === "PM" &&
+            hours !== 12
+        ) {
+
+            hours += 12;
+
+        }
+
+
+        return (
+            hours * 60 +
+            minutes
+        );
+
+    }
+
+
+    /* =====================================================
+       CHECK IF SELECTED DATE IS TODAY
+    ===================================================== */
+
+    function isSelectedDateToday() {
+
+        if (!dateInput?.value) {
+            return false;
+        }
+
+
+        return (
+            dateInput.value ===
+            getLocalDateString()
+        );
+
+    }
+
+
+    /* =====================================================
+       CLEAR SELECTED TIME
+    ===================================================== */
+
+    function clearSelectedTime() {
+
+        document
+            .querySelectorAll(
+                ".booking-time-slot"
+            )
+            .forEach(
+                slot => {
+
+                    slot.classList.remove(
+                        "selected"
+                    );
+
+                }
+            );
+
+
+        if (timeInput) {
+
+            timeInput.value = "";
+
+        }
+
+    }
+
+
+    /* =====================================================
+       UPDATE AVAILABLE TIME SLOTS
+    ===================================================== */
+
+    function updateAvailableTimeSlots() {
+
+        const timeSlots =
+            document.querySelectorAll(
+                ".booking-time-slot"
+            );
+
+
+        if (!timeSlots.length) {
+            return;
+        }
+
+
+        const selectedDateValue =
+            dateInput?.value || "";
+
+
+        /* =================================================
+           NO DATE SELECTED
+        ================================================= */
+
+        if (!selectedDateValue) {
+
+            timeSlots.forEach(
+                slot => {
+
+                    slot.disabled = false;
+
+                    slot.classList.remove(
+                        "disabled"
+                    );
+
+                    slot.removeAttribute(
+                        "aria-disabled"
+                    );
+
+                }
+            );
+
+
+            return;
+
+        }
+
+
+        /* =================================================
+           FUTURE DATE
+        ================================================= */
+
+        if (!isSelectedDateToday()) {
+
+            timeSlots.forEach(
+                slot => {
+
+                    slot.disabled = false;
+
+                    slot.classList.remove(
+                        "disabled"
+                    );
+
+                    slot.removeAttribute(
+                        "aria-disabled"
+                    );
+
+                }
+            );
+
+
+            return;
+
+        }
+
+
+        /* =================================================
+           TODAY
+        ================================================= */
+
+        const now =
+            new Date();
+
+
+        const currentMinutes =
+            now.getHours() * 60 +
+            now.getMinutes();
+
+
+        timeSlots.forEach(
+            slot => {
+
+                const slotMinutes =
+                    convertTimeToMinutes(
+                        slot.dataset.time
+                    );
+
+
+                if (slotMinutes === null) {
+
+                    console.warn(
+                        "Invalid time slot:",
+                        slot.dataset.time
+                    );
+
+                    return;
+
+                }
+
+
+                const isUnavailable =
+                    slotMinutes <=
+                    currentMinutes;
+
+
+                slot.disabled =
+                    isUnavailable;
+
+
+                slot.classList.toggle(
+                    "disabled",
+                    isUnavailable
+                );
+
+
+                slot.setAttribute(
+                    "aria-disabled",
+                    String(isUnavailable)
+                );
+
+
+                if (
+                    isUnavailable &&
+                    slot.classList.contains(
+                        "selected"
+                    )
+                ) {
+
+                    slot.classList.remove(
+                        "selected"
+                    );
+
+
+                    if (timeInput) {
+
+                        timeInput.value = "";
+
+                    }
+
+                }
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
+       OPEN TUESDAY POPUP
+    ===================================================== */
+
+    function openBookingClosedPopup() {
+
+        if (!closedPopup) {
+
+            console.error(
+                "Booking closed popup not found."
+            );
+
+            return;
+
+        }
+
+
+        closedPopup.classList.add(
+            "active"
+        );
+
+
+        closedPopup.setAttribute(
+            "aria-hidden",
+            "false"
+        );
+
+
+        document.body.classList.add(
+            "booking-closed-open"
+        );
+
+    }
+
+
+    /* =====================================================
+       CLOSE TUESDAY POPUP
+    ===================================================== */
+
+    function closeBookingClosedPopup(
+        focusDate = true
+    ) {
+
+        if (!closedPopup) {
+            return;
+        }
+
+
+        closedPopup.classList.remove(
+            "active"
+        );
+
+
+        closedPopup.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+
+        document.body.classList.remove(
+            "booking-closed-open"
+        );
+
+
+        if (
+            modal.classList.contains(
+                "active"
+            )
+        ) {
+
+            document.body.classList.add(
+                "booking-modal-open"
+            );
+
+        }
+
+
+        if (
+            focusDate &&
+            dateInput
+        ) {
+
+            setTimeout(
+                () => {
+
+                    dateInput.focus();
+
+                },
+                100
+            );
+
+        }
+
+    }
+
+
+    window.openBookingClosedPopup =
+        openBookingClosedPopup;
+
+
+    window.closeBookingClosedPopup =
+        closeBookingClosedPopup;
+
+
+    /* =====================================================
+       DATE CHANGE
+    ===================================================== */
+
+    if (dateInput) {
+
+        dateInput.addEventListener(
+            "change",
+            function () {
+
+                /* =========================================
+                   TUESDAY
+                ========================================= */
+
+                if (
+                    isTuesday(this.value)
+                ) {
+
+                    this.value = "";
+
+                    clearSelectedTime();
+
+                    updateAvailableTimeSlots();
+
+                    openBookingClosedPopup();
+
+                    return;
+
+                }
+
+
+                /* =========================================
+                   CLEAR OLD TIME
+                ========================================= */
+
+                clearSelectedTime();
+
+
+                /* =========================================
+                   UPDATE TIME AVAILABILITY
+                ========================================= */
+
+                updateAvailableTimeSlots();
+
+            }
+        );
+
+    }
+
+
+    /* =====================================================
        OPEN BOOKING MODAL
     ===================================================== */
 
     function openBookingModal() {
 
-        modal.classList.add("active");
+        modal.classList.add(
+            "active"
+        );
+
 
         modal.setAttribute(
             "aria-hidden",
             "false"
         );
 
+
         document.body.classList.add(
             "booking-modal-open"
         );
 
+
         setMinimumDate();
+
+        updateAvailableTimeSlots();
 
     }
 
@@ -333,21 +863,43 @@ function initBooking() {
        CLOSE BOOKING MODAL
     ===================================================== */
 
-    function closeBookingModal(force = false) {
+    function closeBookingModal(
+        force = false
+    ) {
 
         if (
             isSubmitting &&
             !force
         ) {
+
             return;
+
         }
 
-        modal.classList.remove("active");
+
+        if (
+            closedPopup?.classList.contains(
+                "active"
+            )
+        ) {
+
+            closeBookingClosedPopup(
+                false
+            );
+
+        }
+
+
+        modal.classList.remove(
+            "active"
+        );
+
 
         modal.setAttribute(
             "aria-hidden",
             "true"
         );
+
 
         document.body.classList.remove(
             "booking-modal-open"
@@ -358,6 +910,7 @@ function initBooking() {
 
     window.openBookingModal =
         openBookingModal;
+
 
     window.closeBookingModal =
         closeBookingModal;
@@ -376,11 +929,14 @@ function initBooking() {
                     '[data-open-booking], a[href="#booking"], a[href="#contact"]'
                 );
 
+
             if (!trigger) {
                 return;
             }
 
+
             event.preventDefault();
+
 
             openBookingModal();
 
@@ -394,12 +950,16 @@ function initBooking() {
 
     closeButton?.addEventListener(
         "click",
-        () => closeBookingModal()
+        () => {
+
+            closeBookingModal();
+
+        }
     );
 
 
     /* =====================================================
-       CLOSE BACKDROP
+       BOOKING BACKDROP
     ===================================================== */
 
     modal.addEventListener(
@@ -421,6 +981,54 @@ function initBooking() {
 
 
     /* =====================================================
+       TUESDAY POPUP EVENTS
+    ===================================================== */
+
+    closedPopupClose?.addEventListener(
+        "click",
+        () => {
+
+            closeBookingClosedPopup(
+                true
+            );
+
+        }
+    );
+
+
+    closedChooseDateButton?.addEventListener(
+        "click",
+        () => {
+
+            closeBookingClosedPopup(
+                true
+            );
+
+        }
+    );
+
+
+    closedPopup?.addEventListener(
+        "click",
+        event => {
+
+            if (
+                event.target.matches(
+                    "[data-close-booking-closed]"
+                )
+            ) {
+
+                closeBookingClosedPopup(
+                    true
+                );
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
        ESCAPE KEY
     ===================================================== */
 
@@ -433,9 +1041,28 @@ function initBooking() {
                     "bookingSuccessPopup"
                 );
 
+
             if (
                 event.key === "Escape" &&
-                successPopup?.classList.contains("active")
+                closedPopup?.classList.contains(
+                    "active"
+                )
+            ) {
+
+                closeBookingClosedPopup(
+                    true
+                );
+
+                return;
+
+            }
+
+
+            if (
+                event.key === "Escape" &&
+                successPopup?.classList.contains(
+                    "active"
+                )
             ) {
 
                 closeBookingSuccessPopup();
@@ -444,9 +1071,12 @@ function initBooking() {
 
             }
 
+
             if (
                 event.key === "Escape" &&
-                modal.classList.contains("active")
+                modal.classList.contains(
+                    "active"
+                )
             ) {
 
                 closeBookingModal();
@@ -458,38 +1088,6 @@ function initBooking() {
 
 
     /* =====================================================
-       SET MINIMUM DATE
-    ===================================================== */
-
-    function setMinimumDate() {
-
-        if (!dateInput) {
-            return;
-        }
-
-        const today =
-            new Date();
-
-        const year =
-            today.getFullYear();
-
-        const month =
-            String(
-                today.getMonth() + 1
-            ).padStart(2, "0");
-
-        const day =
-            String(
-                today.getDate()
-            ).padStart(2, "0");
-
-        dateInput.min =
-            `${year}-${month}-${day}`;
-
-    }
-
-
-    /* =====================================================
        FORMAT PRICE
     ===================================================== */
 
@@ -498,9 +1096,13 @@ function initBooking() {
         return new Intl.NumberFormat(
             "en-IN",
             {
+
                 style: "currency",
+
                 currency: "INR",
+
                 maximumFractionDigits: 0
+
             }
         ).format(price);
 
@@ -519,23 +1121,35 @@ function initBooking() {
 
         }
 
+
         const hours =
-            Math.floor(minutes / 60);
+            Math.floor(
+                minutes / 60
+            );
+
 
         const remainingMinutes =
             minutes % 60;
 
-        if (remainingMinutes === 0) {
 
-            return `${hours} ${
-                hours === 1
-                    ? "Hour"
-                    : "Hours"
-            }`;
+        if (
+            remainingMinutes === 0
+        ) {
+
+            return (
+                `${hours} ${
+                    hours === 1
+                        ? "Hour"
+                        : "Hours"
+                }`
+            );
 
         }
 
-        return `${hours}h ${remainingMinutes}m`;
+
+        return (
+            `${hours}h ${remainingMinutes}m`
+        );
 
     }
 
@@ -550,15 +1164,23 @@ function initBooking() {
             return "";
         }
 
+
         const dateObject =
-            new Date(`${date}T00:00:00`);
+            new Date(
+                `${date}T00:00:00`
+            );
+
 
         return new Intl.DateTimeFormat(
             "en-IN",
             {
+
                 day: "2-digit",
+
                 month: "long",
+
                 year: "numeric"
+
             }
         ).format(dateObject);
 
@@ -576,11 +1198,13 @@ function initBooking() {
                 .toString()
                 .slice(-6);
 
+
         const randomNumber =
             Math.floor(
                 1000 +
                 Math.random() * 9000
             );
+
 
         return (
             `TC-${timestamp}-${randomNumber}`
@@ -593,11 +1217,14 @@ function initBooking() {
        RENDER SERVICES
     ===================================================== */
 
-    function renderServices(filter = "all") {
+    function renderServices(
+        filter = "all"
+    ) {
 
         if (!servicesGrid) {
             return;
         }
+
 
         const filteredServices =
 
@@ -607,7 +1234,8 @@ function initBooking() {
 
                 : bookingServices.filter(
                     service =>
-                        service.category === filter
+                        service.category ===
+                        filter
                 );
 
 
@@ -620,12 +1248,15 @@ function initBooking() {
                 const isSelected =
                     selectedServices.some(
                         item =>
-                            item.id === service.id
+                            item.id ===
+                            service.id
                     );
 
 
                 const serviceElement =
-                    document.createElement("button");
+                    document.createElement(
+                        "button"
+                    );
 
 
                 serviceElement.type =
@@ -656,18 +1287,29 @@ function initBooking() {
                     <span class="booking-service-info">
 
                         <strong>
+
                             ${service.name}
+
                         </strong>
 
 
                         <span class="booking-service-meta">
 
                             <span>
-                                ${formatDuration(service.duration)}
+
+                                ${formatDuration(
+                                    service.duration
+                                )}
+
                             </span>
 
+
                             <strong>
-                                ${formatPrice(service.price)}
+
+                                ${formatPrice(
+                                    service.price
+                                )}
+
                             </strong>
 
                         </span>
@@ -681,7 +1323,9 @@ function initBooking() {
                     "click",
                     () => {
 
-                        toggleService(service.id);
+                        toggleService(
+                            service.id
+                        );
 
                     }
                 );
@@ -701,7 +1345,9 @@ function initBooking() {
        TOGGLE SERVICE
     ===================================================== */
 
-    function toggleService(serviceId) {
+    function toggleService(
+        serviceId
+    ) {
 
         const service =
             bookingServices.find(
@@ -722,7 +1368,9 @@ function initBooking() {
             );
 
 
-        if (existingIndex >= 0) {
+        if (
+            existingIndex >= 0
+        ) {
 
             selectedServices.splice(
                 existingIndex,
@@ -814,7 +1462,9 @@ function initBooking() {
         }
 
 
-        if (selectedServices.length === 0) {
+        if (
+            selectedServices.length === 0
+        ) {
 
             summaryContainer.innerHTML = `
 
@@ -843,11 +1493,18 @@ function initBooking() {
                                 <div class="booking-summary-item-info">
 
                                     <strong>
+
                                         ${service.name}
+
                                     </strong>
 
+
                                     <span>
-                                        ${formatDuration(service.duration)}
+
+                                        ${formatDuration(
+                                            service.duration
+                                        )}
+
                                     </span>
 
                                 </div>
@@ -856,7 +1513,11 @@ function initBooking() {
                                 <div class="booking-summary-item-price">
 
                                     <strong>
-                                        ${formatPrice(service.price)}
+
+                                        ${formatPrice(
+                                            service.price
+                                        )}
+
                                     </strong>
 
 
@@ -885,7 +1546,8 @@ function initBooking() {
         const totalPrice =
             selectedServices.reduce(
                 (total, service) =>
-                    total + service.price,
+                    total +
+                    service.price,
                 0
             );
 
@@ -893,7 +1555,8 @@ function initBooking() {
         const totalDuration =
             selectedServices.reduce(
                 (total, service) =>
-                    total + service.duration,
+                    total +
+                    service.duration,
                 0
             );
 
@@ -901,7 +1564,9 @@ function initBooking() {
         if (totalPriceElement) {
 
             totalPriceElement.textContent =
-                formatPrice(totalPrice);
+                formatPrice(
+                    totalPrice
+                );
 
         }
 
@@ -909,7 +1574,9 @@ function initBooking() {
         if (totalDurationElement) {
 
             totalDurationElement.textContent =
-                formatDuration(totalDuration);
+                formatDuration(
+                    totalDuration
+                );
 
         }
 
@@ -942,7 +1609,8 @@ function initBooking() {
             selectedServices =
                 selectedServices.filter(
                     service =>
-                        service.id !== serviceId
+                        service.id !==
+                        serviceId
                 );
 
 
@@ -984,6 +1652,114 @@ function initBooking() {
             }
 
 
+            /* =========================================
+               DISABLED SLOT
+            ========================================= */
+
+            if (
+                timeSlot.disabled ||
+                timeSlot.classList.contains(
+                    "disabled"
+                )
+            ) {
+
+                event.preventDefault();
+
+                return;
+
+            }
+
+
+            /* =========================================
+               REQUIRE DATE FIRST
+            ========================================= */
+
+            if (!dateInput?.value) {
+
+                alert(
+                    "Please select your appointment date before choosing a time."
+                );
+
+                dateInput?.focus();
+
+                return;
+
+            }
+
+
+            /* =========================================
+               TUESDAY PROTECTION
+            ========================================= */
+
+            if (
+                isTuesday(
+                    dateInput.value
+                )
+            ) {
+
+                dateInput.value = "";
+
+                clearSelectedTime();
+
+                updateAvailableTimeSlots();
+
+                openBookingClosedPopup();
+
+                return;
+
+            }
+
+
+            /* =========================================
+               CURRENT TIME PROTECTION
+            ========================================= */
+
+            if (
+                isSelectedDateToday()
+            ) {
+
+                const slotMinutes =
+                    convertTimeToMinutes(
+                        timeSlot.dataset.time
+                    );
+
+
+                const now =
+                    new Date();
+
+
+                const currentMinutes =
+                    now.getHours() * 60 +
+                    now.getMinutes();
+
+
+                if (
+                    slotMinutes === null ||
+                    slotMinutes <=
+                    currentMinutes
+                ) {
+
+                    clearSelectedTime();
+
+                    updateAvailableTimeSlots();
+
+
+                    alert(
+                        "This appointment time has already passed. Please choose a later time."
+                    );
+
+
+                    return;
+
+                }
+
+            }
+
+
+            /* =========================================
+               REMOVE PREVIOUS SELECTION
+            ========================================= */
+
             document
                 .querySelectorAll(
                     ".booking-time-slot"
@@ -998,6 +1774,10 @@ function initBooking() {
                     }
                 );
 
+
+            /* =========================================
+               SELECT TIME
+            ========================================= */
 
             timeSlot.classList.add(
                 "selected"
@@ -1042,12 +1822,14 @@ function initBooking() {
                     "other",
 
                 duration:
-                    Number(service.duration) ||
-                    30,
+                    Number(
+                        service.duration
+                    ) || 30,
 
                 price:
-                    Number(service.price) ||
-                    0
+                    Number(
+                        service.price
+                    ) || 0
 
             };
 
@@ -1055,11 +1837,14 @@ function initBooking() {
             const existingIndex =
                 selectedServices.findIndex(
                     item =>
-                        item.id === normalizedService.id
+                        item.id ===
+                        normalizedService.id
                 );
 
 
-            if (existingIndex === -1) {
+            if (
+                existingIndex === -1
+            ) {
 
                 selectedServices.push(
                     normalizedService
@@ -1101,12 +1886,14 @@ function initBooking() {
                     "combo",
 
                 duration:
-                    Number(combo.duration) ||
-                    90,
+                    Number(
+                        combo.duration
+                    ) || 90,
 
                 price:
-                    Number(combo.price) ||
-                    0
+                    Number(
+                        combo.price
+                    ) || 0
 
             };
 
@@ -1114,11 +1901,14 @@ function initBooking() {
             const existingIndex =
                 selectedServices.findIndex(
                     item =>
-                        item.id === normalizedCombo.id
+                        item.id ===
+                        normalizedCombo.id
                 );
 
 
-            if (existingIndex === -1) {
+            if (
+                existingIndex === -1
+            ) {
 
                 selectedServices.push(
                     normalizedCombo
@@ -1146,33 +1936,19 @@ function initBooking() {
         selectedServices = [];
 
 
-        document
-            .querySelectorAll(
-                ".booking-time-slot"
-            )
-            .forEach(
-                slot => {
-
-                    slot.classList.remove(
-                        "selected"
-                    );
-
-                }
-            );
-
-
-        if (timeInput) {
-
-            timeInput.value = "";
-
-        }
+        clearSelectedTime();
 
 
         renderServices();
 
+
         updateBookingSummary();
 
+
         setMinimumDate();
+
+
+        updateAvailableTimeSlots();
 
     }
 
@@ -1181,7 +1957,9 @@ function initBooking() {
        SUBMIT BUTTON STATE
     ===================================================== */
 
-    function setSubmittingState(submitting) {
+    function setSubmittingState(
+        submitting
+    ) {
 
         isSubmitting =
             submitting;
@@ -1211,8 +1989,11 @@ function initBooking() {
             submitButton.innerHTML = `
 
                 <span>
+
                     Submitting Appointment...
+
                 </span>
+
 
                 <i class="fa-solid fa-spinner fa-spin"></i>
 
@@ -1347,7 +2128,9 @@ function initBooking() {
         if (appointmentDateElement) {
 
             appointmentDateElement.textContent =
-                formatAppointmentDate(date);
+                formatAppointmentDate(
+                    date
+                );
 
         }
 
@@ -1363,7 +2146,9 @@ function initBooking() {
         if (appointmentAmountElement) {
 
             appointmentAmountElement.textContent =
-                formatPrice(totalPrice);
+                formatPrice(
+                    totalPrice
+                );
 
         }
 
@@ -1443,27 +2228,32 @@ function initBooking() {
 
 
             /* =================================================
-               GET VALUES
+               VALUES
             ================================================= */
 
             const name =
-                nameInput?.value.trim() || "";
+                nameInput?.value.trim() ||
+                "";
 
 
             const phone =
-                phoneInput?.value.trim() || "";
+                phoneInput?.value.trim() ||
+                "";
 
 
             const email =
-                emailInput?.value.trim() || "";
+                emailInput?.value.trim() ||
+                "";
 
 
             const date =
-                dateInput?.value || "";
+                dateInput?.value ||
+                "";
 
 
             const time =
-                timeInput?.value || "";
+                timeInput?.value ||
+                "";
 
 
             /* =================================================
@@ -1488,7 +2278,9 @@ function initBooking() {
 
 
             if (
-                !validNamePattern.test(name)
+                !validNamePattern.test(
+                    name
+                )
             ) {
 
                 alert(
@@ -1507,7 +2299,10 @@ function initBooking() {
             ================================================= */
 
             const cleanPhone =
-                phone.replace(/\D/g, "");
+                phone.replace(
+                    /\D/g,
+                    ""
+                );
 
 
             const indianMobilePattern =
@@ -1541,7 +2336,9 @@ function initBooking() {
 
             if (
                 email &&
-                !emailPattern.test(email)
+                !emailPattern.test(
+                    email
+                )
             ) {
 
                 alert(
@@ -1556,7 +2353,7 @@ function initBooking() {
 
 
             /* =================================================
-               SERVICES VALIDATION
+               SERVICES
             ================================================= */
 
             if (
@@ -1573,7 +2370,7 @@ function initBooking() {
 
 
             /* =================================================
-               DATE VALIDATION
+               DATE
             ================================================= */
 
             if (!date) {
@@ -1623,7 +2420,28 @@ function initBooking() {
 
 
             /* =================================================
-               TIME VALIDATION
+               TUESDAY
+            ================================================= */
+
+            if (
+                selectedDate.getDay() === 2
+            ) {
+
+                dateInput.value = "";
+
+                clearSelectedTime();
+
+                updateAvailableTimeSlots();
+
+                openBookingClosedPopup();
+
+                return;
+
+            }
+
+
+            /* =================================================
+               TIME
             ================================================= */
 
             if (!time) {
@@ -1638,19 +2456,67 @@ function initBooking() {
 
 
             /* =================================================
+               PREVENT PAST TIME FOR TODAY
+            ================================================= */
+
+            if (
+                date ===
+                getLocalDateString()
+            ) {
+
+                const selectedTimeMinutes =
+                    convertTimeToMinutes(
+                        time
+                    );
+
+
+                const now =
+                    new Date();
+
+
+                const currentMinutes =
+                    now.getHours() * 60 +
+                    now.getMinutes();
+
+
+                if (
+                    selectedTimeMinutes === null ||
+                    selectedTimeMinutes <=
+                    currentMinutes
+                ) {
+
+                    clearSelectedTime();
+
+                    updateAvailableTimeSlots();
+
+
+                    alert(
+                        "The selected appointment time has already passed. Please choose a later time."
+                    );
+
+
+                    return;
+
+                }
+
+            }
+
+
+            /* =================================================
                TOTAL PRICE
             ================================================= */
 
             const totalPrice =
                 selectedServices.reduce(
                     (total, service) =>
-                        total + service.price,
+                        total +
+                        service.price,
                     0
                 );
 
 
             /* =================================================
-               GENERATE BOOKING ID
+               BOOKING ID
             ================================================= */
 
             const bookingId =
@@ -1658,7 +2524,7 @@ function initBooking() {
 
 
             /* =================================================
-               CREATE BOOKING DATA
+               BOOKING DATA
             ================================================= */
 
             const bookingData = {
@@ -1696,9 +2562,7 @@ function initBooking() {
 
 
             /* =================================================
-               CREATE URL SEARCH PARAMETERS
-
-               MATCHES Code.gs e.parameter
+               URL SEARCH PARAMETERS
             ================================================= */
 
             const requestData =
@@ -1754,67 +2618,26 @@ function initBooking() {
 
 
             /* =================================================
-               DEBUG LOGS
-            ================================================= */
-
-            console.log(
-                "================================"
-            );
-
-
-            console.log(
-                "TRENDY CUTZ APPOINTMENT SUBMISSION"
-            );
-
-
-            console.log(
-                "URL:",
-                GOOGLE_SCRIPT_URL
-            );
-
-
-            console.log(
-                "Booking Data:",
-                Object.fromEntries(
-                    requestData.entries()
-                )
-            );
-
-
-            console.log(
-                "================================"
-            );
-
-
-            /* =================================================
                SUBMIT TO GOOGLE SHEETS
             ================================================= */
 
             try {
 
-                setSubmittingState(true);
+                setSubmittingState(
+                    true
+                );
 
-
-                /*
-                   IMPORTANT:
-
-                   Code.gs reads e.parameter.
-
-                   URLSearchParams is sent as:
-                   application/x-www-form-urlencoded.
-
-                   no-cors is required for this
-                   static website -> Apps Script setup.
-                */
 
                 await fetch(
                     GOOGLE_SCRIPT_URL,
                     {
+
                         method: "POST",
 
                         mode: "no-cors",
 
                         body: requestData
+
                     }
                 );
 
@@ -1824,22 +2647,14 @@ function initBooking() {
                 );
 
 
-                /*
-                   IMPORTANT:
-
-                   In no-cors mode the browser cannot
-                   inspect the Apps Script response.
-
-                   A completed fetch means the request
-                   was sent, but cannot guarantee that
-                   Apps Script successfully saved it.
-                */
+                setSubmittingState(
+                    false
+                );
 
 
-                setSubmittingState(false);
-
-
-                closeBookingModal(true);
+                closeBookingModal(
+                    true
+                );
 
 
                 resetBookingForm();
@@ -1849,11 +2664,17 @@ function initBooking() {
                     () => {
 
                         showBookingSuccessPopup(
+
                             bookingId,
+
                             name,
+
                             date,
+
                             time,
+
                             totalPrice
+
                         );
 
                     },
@@ -1870,12 +2691,61 @@ function initBooking() {
                 );
 
 
-                setSubmittingState(false);
+                setSubmittingState(
+                    false
+                );
 
 
                 alert(
                     "Unable to submit your appointment. Please check your internet connection and try again."
                 );
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       AUTO UPDATE CURRENT TIME AVAILABILITY
+
+       Rechecks every 60 seconds while website is open.
+    ===================================================== */
+
+    setInterval(
+        () => {
+
+            if (
+                modal.classList.contains(
+                    "active"
+                )
+            ) {
+
+                updateAvailableTimeSlots();
+
+            }
+
+        },
+        60000
+    );
+
+
+    /* =====================================================
+       UPDATE WHEN USER RETURNS TO TAB
+    ===================================================== */
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (
+                document.visibilityState ===
+                "visible"
+            ) {
+
+                setMinimumDate();
+
+                updateAvailableTimeSlots();
 
             }
 
@@ -1892,5 +2762,7 @@ function initBooking() {
     renderServices();
 
     updateBookingSummary();
+
+    updateAvailableTimeSlots();
 
 }

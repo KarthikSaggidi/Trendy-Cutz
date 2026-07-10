@@ -29,6 +29,24 @@ function initFooter() {
         );
 
 
+    const salonStatus =
+        document.getElementById(
+            "footerSalonStatus"
+        );
+
+
+    const salonStatusDot =
+        document.getElementById(
+            "footerStatusDot"
+        );
+
+
+    const salonStatusText =
+        document.getElementById(
+            "footerStatusText"
+        );
+
+
 
     /* =====================================================
        CHECK FOOTER
@@ -56,6 +74,348 @@ function initFooter() {
             new Date().getFullYear();
 
     }
+
+
+
+    /* =====================================================
+       SALON OPENING HOURS
+
+       JavaScript getDay():
+
+       Sunday    = 0
+       Monday    = 1
+       Tuesday   = 2
+       Wednesday = 3
+       Thursday  = 4
+       Friday    = 5
+       Saturday  = 6
+    ===================================================== */
+
+    const salonOpeningHours = {
+
+        0: {
+            open: 9,
+            close: 21
+        },
+
+        1: {
+            open: 10,
+            close: 21
+        },
+
+        2: null,
+
+        3: {
+            open: 10,
+            close: 21
+        },
+
+        4: {
+            open: 10,
+            close: 21
+        },
+
+        5: {
+            open: 10,
+            close: 21
+        },
+
+        6: {
+            open: 9,
+            close: 22
+        }
+
+    };
+
+
+
+    /* =====================================================
+       FORMAT TIME
+    ===================================================== */
+
+    function formatSalonTime(hour) {
+
+        const date =
+            new Date();
+
+
+        date.setHours(
+            hour,
+            0,
+            0,
+            0
+        );
+
+
+        return date.toLocaleTimeString(
+            "en-IN",
+            {
+
+                hour: "numeric",
+
+                minute: "2-digit",
+
+                hour12: true
+
+            }
+        );
+
+    }
+
+
+
+    /* =====================================================
+       UPDATE SALON STATUS
+    ===================================================== */
+
+    function updateSalonStatus() {
+
+
+        if (
+            !salonStatus ||
+            !salonStatusText
+        ) {
+
+            return;
+
+        }
+
+
+        const now =
+            new Date();
+
+
+        const currentDay =
+            now.getDay();
+
+
+        const currentHour =
+            now.getHours();
+
+
+        const currentMinutes =
+            now.getMinutes();
+
+
+        const currentTime =
+            currentHour +
+            currentMinutes / 60;
+
+
+        const todayHours =
+            salonOpeningHours[
+                currentDay
+            ];
+
+
+
+        /* =================================================
+           TUESDAY / WEEKLY HOLIDAY
+        ================================================= */
+
+        if (!todayHours) {
+
+
+            salonStatus.classList.remove(
+                "is-open"
+            );
+
+
+            salonStatus.classList.remove(
+                "is-closed-now"
+            );
+
+
+            salonStatus.classList.add(
+                "is-closed"
+            );
+
+
+            salonStatusText.textContent =
+                "Closed Today";
+
+
+            if (salonStatusDot) {
+
+                salonStatusDot.setAttribute(
+                    "aria-label",
+                    "Salon closed today"
+                );
+
+            }
+
+
+            return;
+
+        }
+
+
+
+        /* =================================================
+           SALON IS CURRENTLY OPEN
+        ================================================= */
+
+        if (
+            currentTime >=
+                todayHours.open &&
+
+            currentTime <
+                todayHours.close
+        ) {
+
+
+            salonStatus.classList.remove(
+                "is-closed"
+            );
+
+
+            salonStatus.classList.remove(
+                "is-closed-now"
+            );
+
+
+            salonStatus.classList.add(
+                "is-open"
+            );
+
+
+            salonStatusText.textContent =
+                "Open Now";
+
+
+            if (salonStatusDot) {
+
+                salonStatusDot.setAttribute(
+                    "aria-label",
+                    "Salon is currently open"
+                );
+
+            }
+
+
+            return;
+
+        }
+
+
+
+        /* =================================================
+           SALON IS CURRENTLY CLOSED
+        ================================================= */
+
+        salonStatus.classList.remove(
+            "is-open"
+        );
+
+
+        salonStatus.classList.remove(
+            "is-closed"
+        );
+
+
+        salonStatus.classList.add(
+            "is-closed-now"
+        );
+
+
+        /*
+           BEFORE OPENING TIME
+        */
+
+        if (
+            currentTime <
+            todayHours.open
+        ) {
+
+
+            salonStatusText.textContent =
+
+                `Opens Today at ${
+
+                    formatSalonTime(
+                        todayHours.open
+                    )
+
+                }`;
+
+
+        } else {
+
+
+            /*
+               AFTER CLOSING TIME
+            */
+
+            salonStatusText.textContent =
+                "Closed Now";
+
+        }
+
+
+        if (salonStatusDot) {
+
+            salonStatusDot.setAttribute(
+                "aria-label",
+                "Salon is currently closed"
+            );
+
+        }
+
+
+    }
+
+
+
+    /* =====================================================
+       INITIAL SALON STATUS CHECK
+    ===================================================== */
+
+    updateSalonStatus();
+
+
+
+    /* =====================================================
+       AUTOMATIC STATUS UPDATE
+
+       Checks every 60 seconds so the status changes
+       automatically when the salon opens or closes.
+    ===================================================== */
+
+    const salonStatusInterval =
+        setInterval(
+
+            updateSalonStatus,
+
+            60000
+
+        );
+
+
+
+    /* =====================================================
+       UPDATE STATUS WHEN USER RETURNS TO TAB
+    ===================================================== */
+
+    document.addEventListener(
+
+        "visibilitychange",
+
+        () => {
+
+
+            if (
+                document.visibilityState ===
+                "visible"
+            ) {
+
+                updateSalonStatus();
+
+            }
+
+
+        }
+
+    );
 
 
 
